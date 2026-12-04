@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION = "Creamos agentes de inteligencia artificial, cha
 export const PRIVACIDAD = "https://kelatos.com/privacy-policy/";
 export const TELEFONO = "+34 623 201 011";
 export const WA = `https://api.whatsapp.com/send?phone=34623201011&text=${encodeURIComponent("¡Hola Affirma AI!")}`;
-export const DIRECCION = "C/ Joaquín María López, 26 · 28015 Madrid";
-export const MAPA = "https://maps.app.goo.gl/1CCekkw4CVzYMvmP6";
-export const CAL = "kelatos/30min";
-export const CAL_URL = "https://cal.com/kelatos/30min";
+export const DIRECCION = "C/ Blasco de Garay 63, Local 2 · Chamberí · Madrid";
+export const MAPA = "https://maps.google.com/?q=Calle+Blasco+de+Garay+63+Chamberí+Madrid";
+export const CAL = "n8n-automatizaciones/30min";
+export const CAL_URL = "https://cal.com/n8n-automatizaciones/30min";
