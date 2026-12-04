@@ -2,6 +2,7 @@
 import { ArrowRight, Check, MapPin, Phone, CalendarCheck, Bot, ChevronDown, Navigation } from "lucide-react";
 import Aparece from "@/components/Aparece";
 import Formulario from "@/components/Formulario";
+import Lados from "@/components/Lados";
 import Logo from "@/components/Logo";
 import Redes from "@/components/Redes";
 import Reserva from "@/components/Reserva";
@@ -48,7 +49,7 @@ export default function Inicio() {
       </div></header>
 
       <main>
-        <section className="af-hero" id="inicio"><Tiles /><div className="af-ancho af-hero-in">
+        <section className="af-hero" id="inicio"><Tiles /><Lados v="hero" /><div className="af-ancho af-hero-in">
           <a href="#agenda" className="af-aviso"><span><Bot size={13} /></span>Llamada gratuita de 30 minutos <ArrowRight size={13} /></a>
           <Titular a="Menos tareas manuales," azul="más tiempo para tu negocio." className="af-h1" />
           <p className="af-sub">Agentes de IA, chatbots y automatizaciones con n8n que atienden, gestionan y conectan tus herramientas.</p>
@@ -77,7 +78,7 @@ export default function Inicio() {
           <div className="af-marq-in"><div className="af-marq-pista">{[...HERRAMIENTAS, ...HERRAMIENTAS].map(([n, f], i) => <span key={i}><img src={I(f)} alt="" width={22} height={22} />{n}</span>)}</div></div>
         </section>
 
-        <section id="soluciones" className="af-sec"><div className="af-ancho">
+        <section id="soluciones" className="af-sec af-rel"><Lados v="suave" /><div className="af-ancho">
           <div className="af-cab-sec af-centro"><Titular tag="h2" a="Las soluciones" azul="que tu empresa necesita" className="af-h2" /><p>Agentes, chatbots y automatizaciones hechos a medida de tu forma de trabajar.</p></div>
           <div className="af-tarjs">{TARJETAS.map((c, k) => (
             <Aparece key={c.t} retraso={k * 0.08} className="af-tarj">
@@ -100,7 +101,7 @@ export default function Inicio() {
           <div className="af-mapa-pie"><span><MapPin size={14} color="#2c5ce6" />{DIRECCION} · 28015 Madrid</span><a href={MAPA} target="_blank" rel="noreferrer"><Navigation size={13} />Cómo llegar</a></div>
         </div></section>
 
-        <section id="agenda" className="af-sec af-agenda"><div className="af-ancho">
+        <section id="agenda" className="af-sec af-agenda af-rel"><Lados v="agenda" /><div className="af-ancho">
           <div className="af-cab-sec af-centro"><span className="af-eti"><i />Disponible esta semana</span><Titular tag="h2" a="Agenda una llamada gratuita" azul="de 30 minutos" className="af-h2" /><p>Cuéntanos qué proceso quieres automatizar y revisaremos cómo ayudarte con IA, n8n e integraciones a medida.</p></div>
           <div className="af-cal"><Reserva /></div>
         </div></section>
