@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const FICHA = {
-  "@context": "https://schema.org", "@type": "ProfessionalService", name: MARCA, url: `${SITE_URL}/`, telephone: "+34 623 201 011",
+  "@context": "https://schema.org", "@type": "ProfessionalService", name: MARCA, url: `${SITE_URL}/`, telephone: "+34 696 66 05 98",
   description: "Agentes de IA, chatbots de WhatsApp y voz y automatización de procesos para empresas.",
   address: { "@type": "PostalAddress", streetAddress: "Calle Blasco de Garay 63, Local 2", addressLocality: "Madrid", postalCode: "28015", addressCountry: "ES" }, areaServed: "España",
 };
