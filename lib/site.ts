@@ -1,0 +1,11 @@
+export const MARCA = "Affirma AI";
+export const SITE_URL = "https://affirma-ai.com";
+export const SITE_TITLE = "Affirma AI | Agentes de IA y automatización para empresas";
+export const SITE_DESCRIPTION = "Creamos agentes de inteligencia artificial, chatbots de WhatsApp y voz, y automatizaciones que ahorran horas de trabajo a tu empresa. IA local y privada.";
+export const PRIVACIDAD = "https://kelatos.com/privacy-policy/";
+export const TELEFONO = "+34 623 201 011";
+export const WA = `https://api.whatsapp.com/send?phone=34623201011&text=${encodeURIComponent("¡Hola Affirma AI!")}`;
+export const DIRECCION = "C/ Joaquín María López, 26 · 28015 Madrid";
+export const MAPA = "https://maps.app.goo.gl/1CCekkw4CVzYMvmP6";
+export const CAL = "kelatos/30min";
+export const CAL_URL = "https://cal.com/kelatos/30min";
