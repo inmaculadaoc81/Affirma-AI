@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Poppins, Inter, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { MessageCircle } from "lucide-react";
-import { WA, MARCA, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { MARCA, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-const texto = Poppins({ variable: "--font-texto", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: ["italic", "normal"] });
+const texto = Inter({ variable: "--font-texto", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,11 +22,10 @@ const FICHA = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${texto.variable} ${serif.variable} ${inter.variable}`}>
+    <html lang="es" className={texto.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FICHA) }} />
         {children}
-        <a className="af-wa" href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={26} /></a>
       </body>
     </html>
   );
