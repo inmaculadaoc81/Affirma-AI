@@ -1,21 +1,30 @@
-import { Bot, MessageCircle, PhoneCall, Workflow, Plug, ShieldCheck, Phone, MapPin, CalendarCheck, Zap } from "lucide-react";
+import type { ReactNode } from "react";
+import { MessageCircle, Phone, MapPin, CalendarCheck, Zap, Clock } from "lucide-react";
 import Formulario from "@/components/Formulario";
-import Revelar from "@/components/Revelar";
 import Orbitas from "@/components/Orbitas";
 import Rotador from "@/components/Rotador";
-import Iso from "@/components/Iso";
+import { Reveal } from "@/components/anim/Reveal";
+import { SceneWorkflow, SceneApps, SceneDocs, SceneApproval, ScenePuzzle, SceneReminders, SceneLaunch } from "@/components/iso/Scenes";
 import { CAL_URL, DIRECCION, MAPA, PRIVACIDAD, TELEFONO, WA } from "@/lib/site";
 
-const SERVICIOS = [
-  { i: Bot, t: "Agentes de IA", d: "Asistentes que atienden y resuelven tareas a cualquier hora." },
-  { i: MessageCircle, t: "Chatbots de WhatsApp", d: "Atención, presupuestos y citas por WhatsApp e Instagram." },
-  { i: PhoneCall, t: "Agentes de voz", d: "Llamadas entrantes y salientes con voz natural." },
-  { i: Workflow, t: "Automatización", d: "Facturas, correos y hojas de cálculo sin trabajo manual." },
-  { i: Plug, t: "Integraciones", d: "Tu CRM, ERP y correo conectados entre sí." },
-  { i: ShieldCheck, t: "IA local y privada", d: "Modelos en servidores propios, sin enviar tus datos fuera." },
-];
-const PASOS = [["1", "Hablamos", "Una llamada de 30 minutos para entender tu caso."], ["2", "Propuesta", "Qué haríamos y cuánto costaría, claro y sin letra pequeña."], ["3", "Lo montamos", "Lo probamos con tus casos reales y te damos soporte."]];
 const tel = `tel:${TELEFONO.replace(/\s/g, "")}`;
+
+function Titulo({ a, b, texto }: { a: string; b: string; texto?: string }) {
+  return (
+    <Reveal className="pb-10">
+      <h2 className="af-h2">{a}<span className="af-azul">{b}</span></h2>
+      {texto ? <p className="af-entra">{texto}</p> : null}
+    </Reveal>
+  );
+}
+function Tarjeta({ t, d, children, className = "", delay = 0 }: { t: string; d: string; children: ReactNode; className?: string; delay?: number }) {
+  return (
+    <Reveal as="article" delay={delay} y={34} className={`af-card ${className}`}>
+      <div className="af-card-tx"><h3>{t}</h3><p>{d}</p></div>
+      <div className="af-card-art">{children}</div>
+    </Reveal>
+  );
+}
 
 export default function Inicio() {
   return (
@@ -23,10 +32,12 @@ export default function Inicio() {
       <div className="af-barra"><a href={WA} target="_blank" rel="noreferrer"><MessageCircle size={14} /> {TELEFONO}</a><span><MapPin size={14} /> {DIRECCION}</span></div>
       <header className="af-cab"><div className="af-ancho af-cab-in">
         <span className="af-logo"><span className="af-marca">A</span>Affirma<b>AI</b></span>
+        <nav className="af-nav"><a href="#soluciones">Soluciones</a><a href="#como">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
         <a href={CAL_URL} target="_blank" rel="noreferrer" className="af-btn af-btn-s"><Zap size={14} />Agendar cita</a>
       </div></header>
+
       <main>
-        <section className="af-hero"><Orbitas /><div className="af-ancho af-hero-in">
+        <section className="af-hero" id="contacto"><Orbitas /><div className="af-ancho af-hero-in">
           <div className="af-hero-izq">
             <span className="af-pildora"><i />Automatiza tu negocio con IA</span>
             <h1>Agentes de IA y automatización para <Rotador /></h1>
@@ -36,6 +47,7 @@ export default function Inicio() {
               <a href={tel} className="af-pill"><Phone size={16} />{TELEFONO}</a>
               <a href={WA} target="_blank" rel="noreferrer" className="af-pill"><MessageCircle size={16} color="#25d366" />WhatsApp<i className="af-vivo" /></a>
               <a href={MAPA} target="_blank" rel="noreferrer" className="af-pill af-pill-l"><MapPin size={16} color="#e0483b" />{DIRECCION}</a>
+              <span className="af-pill af-pill-l"><Clock size={16} color="#1f5eff" />Atención 24 h · 365 días</span>
             </div>
           </div>
           <div className="af-hero-der">
@@ -45,20 +57,32 @@ export default function Inicio() {
           </div>
         </div></section>
 
-        <section className="af-sec"><div className="af-ancho">
-          <Revelar><h2>Qué <em>hacemos</em></h2></Revelar>
-          <div className="af-rejilla">{SERVICIOS.map(({ i: I, t, d }, n) => (
-            <Revelar key={t} retraso={n * 0.05}><article className="af-tarj"><Iso v={n % 3} /><span className="af-ico"><I size={21} /></span><h3>{t}</h3><p>{d}</p></article></Revelar>
-          ))}</div>
+        <section id="soluciones" className="af-sec af-cielo"><div className="af-ancho">
+          <Titulo a="Del «siempre lo hacemos así» " b="al ya está hecho." texto="Estas son las soluciones que montamos para tu empresa." />
+          <div className="af-g2">
+            <Tarjeta t="Automatización de procesos" d="Una tarea llega, se asigna, se revisa y queda terminada, sin que nadie la persiga." className="af-alta"><SceneWorkflow /></Tarjeta>
+            <div className="af-col">
+              <Tarjeta t="Integraciones" d="Correo, hojas de cálculo, CRM y chat comparten la información entre sí." delay={0.08}><SceneApps /></Tarjeta>
+              <Tarjeta t="Documentos y formularios" d="Capturamos datos, generamos documentos y los dejamos archivados solos." delay={0.14}><SceneDocs /></Tarjeta>
+            </div>
+          </div>
+          <div className="af-g3">
+            <Tarjeta t="Agentes de IA" d="Asistentes que gestionan solicitudes y aprobaciones a cualquier hora." delay={0.04}><SceneApproval /></Tarjeta>
+            <Tarjeta t="A medida de tu empresa" d="Chatbots de WhatsApp, agentes de voz e IA local y privada, según tu caso." delay={0.1}><ScenePuzzle /></Tarjeta>
+            <Tarjeta t="Avisos y seguimiento" d="Recordatorios y avisos para que nada se quede sin hacer." delay={0.16}><SceneReminders /></Tarjeta>
+          </div>
         </div></section>
 
-        <section className="af-sec af-alt"><div className="af-ancho">
-          <Revelar><h2>Cómo <em>trabajamos</em></h2></Revelar>
-          <ol className="af-pasos">{PASOS.map(([n, t, d], k) => (<Revelar key={n} retraso={k * 0.08}><li><span>{n}</span><h3>{t}</h3><p>{d}</p></li></Revelar>))}</ol>
+        <section id="como" className="af-sec"><div className="af-ancho">
+          <Titulo a="Así " b="trabajamos." />
+          <ol className="af-pasos">{[["1", "Hablamos", "Una llamada de 30 minutos para entender tu caso."], ["2", "Propuesta", "Qué haríamos y cuánto costaría, claro y sin letra pequeña."], ["3", "Lo montamos", "Lo probamos con tus casos reales y te damos soporte."]].map(([n, t, d], k) => (
+            <Reveal as="li" key={n} delay={k * 0.08} className="af-paso"><span>{n}</span><h3>{t}</h3><p>{d}</p></Reveal>
+          ))}</ol>
         </div></section>
 
         <section className="af-cta"><div className="af-malla" aria-hidden /><div className="af-ancho af-cta-in">
-          <Revelar><h2>¿Hablamos de lo que puedes <em>automatizar</em>?</h2><a href={CAL_URL} target="_blank" rel="noreferrer" className="af-btn af-btn-g"><CalendarCheck size={19} />Agendar una cita</a></Revelar>
+          <Reveal className="af-cta-tx"><h2>¿Hablamos de lo que puedes <em>automatizar</em>?</h2><a href={CAL_URL} target="_blank" rel="noreferrer" className="af-btn af-btn-g"><CalendarCheck size={19} />Agendar una cita</a></Reveal>
+          <div className="af-cta-art"><SceneLaunch /></div>
         </div></section>
       </main>
       <footer className="af-pie"><div className="af-ancho af-pie-in">

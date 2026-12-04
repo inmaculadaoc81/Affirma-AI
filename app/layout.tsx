@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Poppins, Instrument_Serif } from "next/font/google";
+import { Poppins, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { MessageCircle } from "lucide-react";
 import { WA, MARCA, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const texto = Poppins({ variable: "--font-texto", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: ["italic", "normal"] });
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ const FICHA = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${texto.variable} ${serif.variable}`}>
+    <html lang="es" className={`${texto.variable} ${serif.variable} ${inter.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FICHA) }} />
         {children}
