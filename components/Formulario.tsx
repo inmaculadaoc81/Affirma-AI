@@ -11,7 +11,7 @@ export default function Formulario() {
     const d = Object.fromEntries(new FormData(f).entries());
     setEstado("envio");
     try {
-      const r = await fetch("/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, privacidad: !!d.privacidad, ts: inicio.current }) });
+      const r = await fetch("/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, privacidad: !!d.privacidad, novedades: !!d.novedades, ts: inicio.current }) });
       if (!r.ok) throw new Error();
       setEstado("ok"); f.reset();
     } catch { setEstado("error"); }
@@ -27,6 +27,7 @@ export default function Formulario() {
       </div>
       <label><span>¿Qué quieres automatizar?</span><textarea name="mensaje" rows={4} required /></label>
       <label className="af-acepto"><input type="checkbox" name="privacidad" required /><span>Acepto la <a href={PRIVACIDAD} target="_blank" rel="noreferrer">política de privacidad</a>.</span></label>
+      <label className="af-acepto"><input type="checkbox" name="novedades" /><span>Quiero recibir novedades por correo.</span></label>
       <button className="af-btn" disabled={estado === "envio"}>{estado === "envio" ? "Enviando…" : "Enviar mensaje"}</button>
       <p className="af-estado" role="status">{estado === "ok" ? "¡Gracias! Hemos recibido tu mensaje." : estado === "error" ? "No se pudo enviar. Escríbenos por WhatsApp." : ""}</p>
     </form>
